@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Multimodal EEG- and Voice-Controlled Robotic Glove: 3D Digital Twin & Wokwi Simulation Suite"
+message: "If you use this simulator, safety arbitration gate, or Arduino/Wokwi firmware, please cite it as below."
+type: software
+authors:
+  - family-names: Riaz
+    given-names: Taiba
+    affiliation: "Department of Mathematics, National University of Sciences and Technology (NUST), Islamabad, Pakistan"
+  - family-names: Ahmad
+    given-names: Talal
+    affiliation: "Department of Mathematics, National University of Sciences and Technology (NUST), Islamabad, Pakistan"
+  - family-names: Izhan
+    given-names: Muhammad
+    affiliation: "Department of Mathematics, National University of Sciences and Technology (NUST), Islamabad, Pakistan"
+keywords:
+  - brain-computer interface
+  - motor imagery EEG
+  - Riemannian geometry
+  - keyword spotting
+  - Bayesian decision fusion
+  - rehabilitation robotics
+  - Arduino
+  - Wokwi
+version: "1.0.0"
+date-released: "2026-12-13"

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "author": "FYP Multimodal Robotic Glove Team (NUST)",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 220, "left": 20, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_thumb",  "top": -40, "left": -40, "attrs": { "hornColor": "white" } },
+    { "type": "wokwi-servo", "id": "servo_index",  "top": -40, "left": 110, "attrs": { "hornColor": "white" } },
+    { "type": "wokwi-servo", "id": "servo_middle", "top": -40, "left": 260, "attrs": { "hornColor": "white" } },
+    { "type": "wokwi-servo", "id": "servo_ring",   "top": -40, "left": 410, "attrs": { "hornColor": "white" } },
+    { "type": "wokwi-servo", "id": "servo_pinky",  "top": -40, "left": 560, "attrs": { "hornColor": "white" } },
+
+    { "type": "wokwi-led", "id": "led_engaged",  "top": 120, "left": 350, "attrs": { "color": "green",  "label": "CONCORDANT" } },
+    { "type": "wokwi-led", "id": "led_hold",     "top": 120, "left": 430, "attrs": { "color": "yellow", "label": "SAFETY HOLD" } },
+    { "type": "wokwi-led", "id": "led_override", "top": 120, "left": 510, "attrs": { "color": "blue",   "label": "VOICE OVR" } },
+    { "type": "wokwi-led", "id": "led_alarm",    "top": 120, "left": 590, "attrs": { "color": "red",    "label": "E-STOP" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 170, "left": 340, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 170, "left": 420, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 170, "left": 500, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r4", "top": 170, "left": 580, "attrs": { "value": "220" } },
+
+    { "type": "wokwi-pushbutton", "id": "btn_eeg",   "top": 250, "left": 350, "attrs": { "color": "cyan",   "label": "CYCLE EEG" } },
+    { "type": "wokwi-pushbutton", "id": "btn_grasp", "top": 250, "left": 435, "attrs": { "color": "blue",   "label": "VOICE GRASP" } },
+    { "type": "wokwi-pushbutton", "id": "btn_pinch", "top": 250, "left": 520, "attrs": { "color": "yellow", "label": "VOICE PINCH" } },
+    { "type": "wokwi-pushbutton", "id": "btn_open",  "top": 340, "left": 350, "attrs": { "color": "green",  "label": "OPEN / RESET" } },
+    { "type": "wokwi-pushbutton", "id": "btn_estop", "top": 340, "left": 450, "attrs": { "color": "red",    "label": "E-STOP (INT0)" } },
+    { "type": "wokwi-potentiometer", "id": "pot_conf", "top": 340, "left": 560, "attrs": { "label": "VOICE CONF" } }
+  ],
+  "connections": [
+    [ "uno:3",  "servo_thumb:PWM",  "orange", [ "v-40", "h-120" ] ],
+    [ "uno:5",  "servo_index:PWM",  "yellow", [ "v-50", "h-20" ] ],
+    [ "uno:6",  "servo_middle:PWM", "green",  [ "v-60", "h120" ] ],
+    [ "uno:9",  "servo_ring:PWM",   "blue",   [ "v-70", "h280" ] ],
+    [ "uno:10", "servo_pinky:PWM",  "purple", [ "v-80", "h440" ] ],
+
+    [ "servo_thumb:V+",  "uno:5V", "red", [ "h0" ] ],
+    [ "servo_index:V+",  "uno:5V", "red", [ "h0" ] ],
+    [ "servo_middle:V+", "uno:5V", "red", [ "h0" ] ],
+    [ "servo_ring:V+",   "uno:5V", "red", [ "h0" ] ],
+    [ "servo_pinky:V+",  "uno:5V", "red", [ "h0" ] ],
+
+    [ "servo_thumb:GND",  "uno:GND.1", "black", [ "h0" ] ],
+    [ "servo_index:GND",  "uno:GND.1", "black", [ "h0" ] ],
+    [ "servo_middle:GND", "uno:GND.1", "black", [ "h0" ] ],
+    [ "servo_ring:GND",   "uno:GND.1", "black", [ "h0" ] ],
+    [ "servo_pinky:GND",  "uno:GND.1", "black", [ "h0" ] ],
+
+    [ "uno:12", "r1:1", "green",  [ "v0" ] ], [ "r1:2", "led_engaged:A",  "green",  [ "v0" ] ], [ "led_engaged:C",  "uno:GND.2", "black", [ "v0" ] ],
+    [ "uno:11", "r2:1", "yellow", [ "v0" ] ], [ "r2:2", "led_hold:A",     "yellow", [ "v0" ] ], [ "led_hold:C",     "uno:GND.2", "black", [ "v0" ] ],
+    [ "uno:A2", "r3:1", "blue",   [ "v0" ] ], [ "r3:2", "led_override:A", "blue",   [ "v0" ] ], [ "led_override:C", "uno:GND.2", "black", [ "v0" ] ],
+    [ "uno:13", "r4:1", "red",    [ "v0" ] ], [ "r4:2", "led_alarm:A",    "red",    [ "v0" ] ], [ "led_alarm:C",    "uno:GND.2", "black", [ "v0" ] ],
+
+    [ "uno:4",  "btn_eeg:1.l",   "cyan",   [ "v0" ] ], [ "btn_eeg:2.l",   "uno:GND.3", "black", [ "v0" ] ],
+    [ "uno:7",  "btn_grasp:1.l", "blue",   [ "v0" ] ], [ "btn_grasp:2.l", "uno:GND.3", "black", [ "v0" ] ],
+    [ "uno:8",  "btn_pinch:1.l", "yellow", [ "v0" ] ], [ "btn_pinch:2.l", "uno:GND.3", "black", [ "v0" ] ],
+    [ "uno:A1", "btn_open:1.l",  "green",  [ "v0" ] ], [ "btn_open:2.l",  "uno:GND.3", "black", [ "v0" ] ],
+    [ "uno:2",  "btn_estop:1.l", "red",    [ "v0" ] ], [ "btn_estop:2.l", "uno:GND.3", "black", [ "v0" ] ],
+
+    [ "pot_conf:VCC", "uno:5V",    "red",   [ "v0" ] ],
+    [ "pot_conf:GND", "uno:GND.3", "black", [ "v0" ] ],
+    [ "pot_conf:SIG", "uno:A0",    "gold",  [ "v0" ] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" }
+}
